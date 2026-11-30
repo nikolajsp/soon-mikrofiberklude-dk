@@ -46,7 +46,35 @@ ul{padding-left:1.2em} li{margin:.3em 0}
 .note{font-size:.9rem;background:#fff;border:1px solid var(--a2);border-radius:10px;padding:12px 16px;margin-top:2em}
 footer{text-align:center;padding:32px 5vw;background:var(--d);color:#fffc;font-size:.9rem}
 @media(max-width:700px){.hero{background:linear-gradient(#14213dee,#14213dee),repeating-linear-gradient(0deg,#2ec4b633 0 1px,transparent 1px 32px),repeating-linear-gradient(90deg,#2ec4b633 0 1px,transparent 1px 32px),#14213d;min-height:auto}}
+#cookie-banner{position:fixed;z-index:20;left:16px;right:16px;bottom:16px;max-width:420px;margin:0 auto;background:#fff;color:#222;border:1px solid var(--a2);border-radius:14px;box-shadow:0 10px 28px #14213d29;padding:14px 16px;font-size:.9rem;line-height:1.45}
+#cookie-banner p{margin:0 0 12px}
+#cookie-banner .btns{display:flex;gap:8px}
+#cookie-banner button{font:inherit;font-weight:700;font-size:.9rem;border-radius:999px;padding:8px 16px;cursor:pointer;border:2px solid var(--d);background:var(--a2);color:var(--d)}
+#cookie-banner button.accept{background:var(--d);color:#fff}
 </style>
+<!-- Google tag (gtag.js) -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  analytics_storage: 'denied',
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied'
+});
+gtag('js', new Date());
+gtag('config', 'G-6Q6JXPYCMY', { send_page_view: false });
+// Send the page view after gtag.js loads, so a remembered accept is applied first.
+function mkSendPageView() {
+  try {
+    if (localStorage.getItem('mk_cookie_consent') === 'granted') {
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+    }
+  } catch (e) {}
+  gtag('event', 'page_view');
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6Q6JXPYCMY" onload="mkSendPageView()"></script>
 </head>
 <body>
 <header class="top"><a class="lg" href="/"><img src="/logo.svg" alt="mikrofiberklude.dk logo" width="237" height="44"></a></header>
@@ -75,5 +103,32 @@ footer{text-align:center;padding:32px 5vw;background:var(--d);color:#fffc;font-s
 <p>mikrofiberklude.dk er under opbygning. Vi samler uafhængig, letforståelig og opdateret viden om mikrofiberklude på dansk, så du hurtigt kan finde svar på de spørgsmål, der fylder mest. Snart udvider vi siden med flere guides, uddybende artikler og praktiske råd. Kig forbi igen om lidt.</p>
 </main>
 <footer>© 2026 mikrofiberklude.dk · Kommer snart</footer>
+<div id="cookie-banner" hidden role="dialog" aria-labelledby="cookie-banner-text">
+<p id="cookie-banner-text">Vi bruger cookies til at måle, hvordan siden bruges. Du kan acceptere eller afvise analyse-cookies.</p>
+<div class="btns">
+<button type="button" id="cookie-accept" class="accept">Accepter</button>
+<button type="button" id="cookie-decline">Afvis</button>
+</div>
+</div>
+<script>
+(function () {
+  var KEY = 'mk_cookie_consent';
+  var banner = document.getElementById('cookie-banner');
+  var choice = null;
+  try { choice = localStorage.getItem(KEY); } catch (e) {}
+  if (!choice) banner.hidden = false;
+  function remember(value) {
+    try { localStorage.setItem(KEY, value); } catch (e) {}
+    banner.hidden = true;
+  }
+  document.getElementById('cookie-accept').addEventListener('click', function () {
+    gtag('consent', 'update', { analytics_storage: 'granted' });
+    remember('granted');
+  });
+  document.getElementById('cookie-decline').addEventListener('click', function () {
+    remember('denied');
+  });
+})();
+</script>
 </body>
 </html>
